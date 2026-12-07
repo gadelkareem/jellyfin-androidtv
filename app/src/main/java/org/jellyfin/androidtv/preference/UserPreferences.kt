@@ -99,6 +99,11 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		var externalPlayerComponentName = stringPreference("external_player_component", "")
 
 		/**
+		 * Send the network path of the file (smb://) to the external playback application instead of the stream URL of the server.
+		 */
+		var externalPlayerSendPath = booleanPreference("external_player_send_path", false)
+
+		/**
 		 * Change refresh rate to match media when device supports it
 		 */
 		var refreshRateSwitchingBehavior = enumPreference("refresh_rate_switching_behavior", RefreshRateSwitchingBehavior.DISABLED)

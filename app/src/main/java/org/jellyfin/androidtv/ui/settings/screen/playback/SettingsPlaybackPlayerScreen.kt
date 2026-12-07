@@ -19,6 +19,7 @@ import org.jellyfin.androidtv.data.repository.ExternalAppRepository
 import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.ui.base.LocalShapes
 import org.jellyfin.androidtv.ui.base.Text
+import org.jellyfin.androidtv.ui.base.form.Checkbox
 import org.jellyfin.androidtv.ui.base.form.RadioButton
 import org.jellyfin.androidtv.ui.base.list.ListButton
 import org.jellyfin.androidtv.ui.base.list.ListMessage
@@ -136,6 +137,18 @@ fun SettingsPlaybackPlayerScreen() {
 						key = "player_external_${app.activityInfo.componentName}",
 						initialFocus = currentExternalPlayer?.componentName == app.activityInfo.componentName,
 					)
+			)
+		}
+
+		if (externalPlayerApps.isNotEmpty()) item {
+			var externalPlayerSendPath by rememberPreference(userPreferences, UserPreferences.externalPlayerSendPath)
+
+			ListButton(
+				headingContent = { Text(stringResource(R.string.video_player_external_send_path)) },
+				captionContent = { Text(stringResource(R.string.video_player_external_send_path_description)) },
+				trailingContent = { Checkbox(checked = externalPlayerSendPath) },
+				onClick = { externalPlayerSendPath = !externalPlayerSendPath },
+				modifier = Modifier.focusKey("player_external_send_path")
 			)
 		}
 	}

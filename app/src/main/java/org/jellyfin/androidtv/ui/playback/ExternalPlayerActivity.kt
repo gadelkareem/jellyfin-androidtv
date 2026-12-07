@@ -15,9 +15,11 @@ import kotlinx.coroutines.withContext
 import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.data.model.DataRefreshService
 import org.jellyfin.androidtv.data.repository.ExternalAppRepository
+import org.jellyfin.androidtv.preference.UserPreferences
 import org.jellyfin.androidtv.ui.playback.external.ExternalPlayData
 import org.jellyfin.androidtv.ui.playback.external.ExternalPlayResult
 import org.jellyfin.androidtv.ui.playback.external.ExternalPlayerApi
+import org.jellyfin.androidtv.ui.playback.external.toNetworkPathUri
 import org.jellyfin.androidtv.util.componentName
 import org.jellyfin.androidtv.util.sdk.getDisplayName
 import org.jellyfin.sdk.api.client.ApiClient
@@ -56,6 +58,7 @@ class ExternalPlayerActivity : FragmentActivity() {
 	private val dataRefreshService by inject<DataRefreshService>()
 	private val externalAppRepository by inject<ExternalAppRepository>()
 	private val api by inject<ApiClient>()
+	private val userPreferences by inject<UserPreferences>()
 
 	private var resultJob: Job? = null
 
@@ -106,7 +109,12 @@ class ExternalPlayerActivity : FragmentActivity() {
 	}
 
 	private fun playItem(item: BaseItemDto, mediaSource: MediaSourceInfo, position: Duration) {
-		val videoUrl = api.videosApi.getVideoStreamUrl(
+		// Use the network path of the file when enabled and available, the stream URL of the server otherwise
+		val networkPathUri = mediaSource.path
+			?.takeIf { userPreferences[UserPreferences.externalPlayerSendPath] }
+			?.toNetworkPathUri()
+
+		val videoUrl = networkPathUri ?: api.videosApi.getVideoStreamUrl(
 			itemId = item.id,
 			mediaSourceId = mediaSource.id,
 			static = true,
