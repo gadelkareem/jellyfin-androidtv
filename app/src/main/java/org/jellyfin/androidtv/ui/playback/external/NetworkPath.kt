@@ -19,7 +19,7 @@ fun String.toNetworkPathUri(pathMap: String = ""): Uri? {
 	val path = trim()
 
 	// Mapping rules
-	val normalized = path.replace('\', '/')
+	val normalized = path.replace('\\', '/')
 	for ((prefix, target) in parsePathMap(pathMap)) {
 		if (!normalized.startsWith(prefix, ignoreCase = true)) continue
 
@@ -45,7 +45,7 @@ fun String.toNetworkPathUri(pathMap: String = ""): Uri? {
 
 	// UNC path
 	if (path.startsWith("\\\\")) {
-		val (authority, segments) = path.removePrefix("\\\\").replace('\', '/').splitAuthority('/') ?: return null
+		val (authority, segments) = path.removePrefix("\\\\").replace('\\', '/').splitAuthority('/') ?: return null
 		return buildUri("smb", authority, segments)
 	}
 
@@ -58,7 +58,7 @@ fun String.toNetworkPathUri(pathMap: String = ""): Uri? {
 fun parsePathMap(pathMap: String): List<Pair<String, String>> = pathMap
 	.split(';', '\n')
 	.mapNotNull { rule ->
-		val prefix = rule.substringBefore('=', missingDelimiterValue = "").trim().replace('\', '/')
+		val prefix = rule.substringBefore('=', missingDelimiterValue = "").trim().replace('\\', '/')
 		val target = rule.substringAfter('=', missingDelimiterValue = "").trim()
 		if (prefix.isEmpty() || target.isEmpty()) null else prefix to target
 	}
