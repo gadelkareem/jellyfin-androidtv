@@ -161,6 +161,7 @@ fun SettingsPlaybackPlayerScreen() {
 			ListButton(
 				headingContent = { Text(stringResource(R.string.video_player_external_path_map)) },
 				captionContent = { Text(stringResource(R.string.video_player_external_path_map_description)) },
+				onClick = {},
 				modifier = Modifier.focusKey("player_external_path_map")
 			)
 			PathMapInput(
