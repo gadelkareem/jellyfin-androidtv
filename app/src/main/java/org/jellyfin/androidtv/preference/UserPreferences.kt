@@ -104,6 +104,12 @@ class UserPreferences(context: Context) : SharedPreferenceStore(
 		var externalPlayerSendPath = booleanPreference("external_player_send_path", false)
 
 		/**
+		 * Rules to convert library paths of the server to network paths, in the form `prefix=target`, separated by `;`.
+		 * For example `Z:\=smb://nas/share`.
+		 */
+		var externalPlayerPathMap = stringPreference("external_player_path_map", "")
+
+		/**
 		 * Change refresh rate to match media when device supports it
 		 */
 		var refreshRateSwitchingBehavior = enumPreference("refresh_rate_switching_behavior", RefreshRateSwitchingBehavior.DISABLED)

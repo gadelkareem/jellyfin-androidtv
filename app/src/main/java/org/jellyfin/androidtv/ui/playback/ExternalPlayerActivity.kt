@@ -112,7 +112,7 @@ class ExternalPlayerActivity : FragmentActivity() {
 		// Use the network path of the file when enabled and available, the stream URL of the server otherwise
 		val networkPathUri = mediaSource.path
 			?.takeIf { userPreferences[UserPreferences.externalPlayerSendPath] }
-			?.toNetworkPathUri()
+			?.toNetworkPathUri(userPreferences[UserPreferences.externalPlayerPathMap])
 
 		val videoUrl = networkPathUri ?: api.videosApi.getVideoStreamUrl(
 			itemId = item.id,

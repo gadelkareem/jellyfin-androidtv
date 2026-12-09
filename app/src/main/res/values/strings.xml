@@ -618,6 +618,8 @@
     <string name="video_player_external">External app</string>
     <string name="video_player_external_send_path">Send network path</string>
     <string name="video_player_external_send_path_description">Let the external app read the file from its network share (smb://) instead of streaming it from the server. Only used when the library path on the server is a network path.</string>
+    <string name="video_player_external_path_map">Path mapping</string>
+    <string name="video_player_external_path_map_description">Convert library paths of the server to network paths, for example Z:\\=smb://nas/share (separate several rules with ;). Not needed when the library already uses \\\\host\\share paths.</string>
     <string name="playback_video_player_external_empty">You don\'t have any video player apps installed on your device that can open Jellyfin videos.</string>
     <string name="filters">Filters</string>
     <string name="backdrop_behavior_with_blur">Backdrop with blur</string>

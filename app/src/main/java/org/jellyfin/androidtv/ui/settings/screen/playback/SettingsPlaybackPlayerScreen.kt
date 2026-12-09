@@ -1,6 +1,8 @@
 package org.jellyfin.androidtv.ui.settings.screen.playback
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -28,6 +30,7 @@ import org.jellyfin.androidtv.ui.navigation.LocalRouter
 import org.jellyfin.androidtv.ui.navigation.focus.focusKey
 import org.jellyfin.androidtv.ui.settings.compat.rememberPreference
 import org.jellyfin.androidtv.ui.settings.composable.SettingsColumn
+import org.jellyfin.androidtv.ui.settings.composable.PathMapInput
 import org.jellyfin.androidtv.util.componentName
 import org.koin.compose.koinInject
 
@@ -149,6 +152,23 @@ fun SettingsPlaybackPlayerScreen() {
 				trailingContent = { Checkbox(checked = externalPlayerSendPath) },
 				onClick = { externalPlayerSendPath = !externalPlayerSendPath },
 				modifier = Modifier.focusKey("player_external_send_path")
+			)
+		}
+
+		if (externalPlayerApps.isNotEmpty()) item {
+			var pathMap by rememberPreference(userPreferences, UserPreferences.externalPlayerPathMap)
+
+			ListButton(
+				headingContent = { Text(stringResource(R.string.video_player_external_path_map)) },
+				captionContent = { Text(stringResource(R.string.video_player_external_path_map_description)) },
+				modifier = Modifier.focusKey("player_external_path_map")
+			)
+			PathMapInput(
+				value = pathMap,
+				onValueChange = { pathMap = it },
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 12.dp, vertical = 4.dp)
 			)
 		}
 	}
